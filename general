@@ -1,0 +1,41 @@
+CREATE TABLE `categories` (
+	`category_id` INT(10) UNSIGNED NOT NULL AUTO_INCREMENT,
+	`name` CHAR(50) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',
+	PRIMARY KEY (`category_id`) USING BTREE
+)
+COMMENT='категории привычек'
+COLLATE='latin1_swedish_ci'
+ENGINE=InnoDB
+;
+
+
+CREATE TABLE `complitions` (
+	`id_compl` INT(11) UNSIGNED NOT NULL AUTO_INCREMENT,
+	`day_compl` INT(11) NULL DEFAULT NULL,
+	`id_habit` INT(11) NULL DEFAULT NULL,
+	`compl_date` DATE NULL DEFAULT curdate(),
+	PRIMARY KEY (`id_compl`) USING BTREE,
+	INDEX `FK_complitions_habits` (`id_habit`) USING BTREE,
+	CONSTRAINT `FK_complitions_habits` FOREIGN KEY (`id_habit`) REFERENCES `habits` (`id_habit`) ON UPDATE CASCADE ON DELETE CASCADE
+)
+COLLATE='utf8mb4_unicode_ci'
+ENGINE=InnoDB
+AUTO_INCREMENT=7
+;
+
+
+CREATE TABLE `habits` (
+	`id_habit` INT(11) NOT NULL AUTO_INCREMENT,
+	`name` VARCHAR(30) NOT NULL COLLATE 'utf8mb4_unicode_ci',
+	`description` VARCHAR(500) NOT NULL COLLATE 'utf8mb4_unicode_ci',
+	`icon` VARCHAR(30) NOT NULL COLLATE 'utf8mb4_unicode_ci',
+	`goal` INT(11) NULL DEFAULT NULL,
+	`category` INT(10) UNSIGNED NULL DEFAULT NULL,
+	PRIMARY KEY (`id_habit`) USING BTREE,
+	INDEX `FK_habits_categories` (`category`) USING BTREE,
+	CONSTRAINT `FK_habits_categories` FOREIGN KEY (`category`) REFERENCES `categories` (`category_id`) ON UPDATE CASCADE ON DELETE NO ACTION
+)
+COLLATE='utf8mb4_unicode_ci'
+ENGINE=InnoDB
+AUTO_INCREMENT=13
+;
